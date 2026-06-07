@@ -5,7 +5,6 @@ import * as errorUtils from "../utils/error.utils.js";
 import Comment from "../models/comments.model.js";
 import Occurrence from "../models/occurrences.model.js";
 
-// done
 export const createUser = async (req, res, next) => {
     try {
         const {name, email, password} = req.body;
@@ -17,7 +16,6 @@ export const createUser = async (req, res, next) => {
     }
 }
 
-// done
 export const getAllUsers = async (req, res, next) => {
     try {
         const { name } = req.query;
@@ -76,7 +74,6 @@ export const getAllUsers = async (req, res, next) => {
     }
 };
 
-// done
 export const getCurrentUser = async (req, res, next) => {
     try {
         const userId = req.user && req.user.sub;
@@ -91,7 +88,6 @@ export const getCurrentUser = async (req, res, next) => {
     }
 };
 
-// user
 export const updateMyUser = async (req, res, next) => {
     try {
         const userId = req.user.sub;
@@ -132,7 +128,6 @@ export const updateMyUser = async (req, res, next) => {
     }
 };
 
-// admin only
 export const updateUser = async (req, res, next) => {
     try {
         const { id } = req.params;
@@ -179,7 +174,6 @@ export const updateUser = async (req, res, next) => {
     }
 };
 
-// done
 export const login = async (req, res, next) => {
     try {
         const { email, password } = req.body;
@@ -228,7 +222,6 @@ export const refreshToken = async (req, res, next) => {
     }
 };
 
-// get user comments
 export const getUserComments = async (req, res, next) => {
     try {
         const { id } = req.params;
@@ -247,7 +240,6 @@ export const getUserComments = async (req, res, next) => {
     }
 };
 
-// get current user comments
 export const getMyComments = async (req, res, next) => {
     try {
         const userId = req.user.sub;

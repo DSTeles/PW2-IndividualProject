@@ -29,18 +29,15 @@ export const getAllOccurrences = async (req, res, next) => {
 
         const query = {};
 
-        // Search by title (optional)
         if (title) {
             const escapedTitle = title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             query.title = { $regex: escapedTitle, $options: 'i' };
         }
 
-        // Filter by zone (optional)
         if (zone) {
             query.zone = zone;
         }
 
-        // Filter by status (optional)
         if (status) {
             const allowedStatuses = ['submitted', 'analyzing', 'in progress', 'completed', 'rejected'];
 
@@ -169,7 +166,6 @@ export const deleteOccurrence = async (req, res, next) => {
             });
         }
 
-        // Admin can delete anything
         if (req.user.role !== 'admin') {
             if (occurrence.user.toString() !== req.user.sub) {
                 return res.status(403).json({
@@ -211,7 +207,6 @@ export const updateOccurrence = async (req, res, next) => {
             });
         }
 
-        // allow admin OR owner
         if (req.user.role !== 'admin') {
             if (occurrence.user.toString() !== req.user.sub) {
                 return res.status(403).json({
@@ -239,7 +234,6 @@ export const updateOccurrence = async (req, res, next) => {
         if (lat !== undefined) updateData.lat = lat;
         if (lon !== undefined) updateData.lon = lon;
 
-        // status is allowed (important for admin workflow)
         if (status) {
             const allowedStatuses = ['submitted', 'analyzing', 'in progress', 'completed', 'rejected'];
             if (allowedStatuses.includes(status)) {

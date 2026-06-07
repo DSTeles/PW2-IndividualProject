@@ -2,7 +2,6 @@ export const validateOccurrence = (req, res, next) => {
 
     const { title, description, zone, category, lat, lon, status } = req.body;
 
-    // validates if all required fields are filled
     if (!title || !description || !zone || lat === undefined || lon === undefined) {
         const error = new Error('Missing required fields: title, description, zone, lat, lon');
         error.status = 400;
@@ -20,7 +19,6 @@ export const validateOccurrence = (req, res, next) => {
         }
     }
 
-    // validates status ONLY if provided (optional field now)
     if (status) {
         const allowedStatuses = ['submitted', 'analyzing', 'in progress', 'completed', 'rejected'];
 
@@ -52,7 +50,6 @@ export const validateOccurrence = (req, res, next) => {
         throw error;
     }
 
-    // normalize numeric values for downstream handlers
     req.body.lat = latNum;
     req.body.lon = lonNum;
 

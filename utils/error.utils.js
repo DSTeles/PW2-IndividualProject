@@ -28,21 +28,18 @@ export const validationError = (validationErrors) => {
     return err;
 };
 
-// conflict errors (e.g. duplicate email)
 export const conflictError = (message) => {
     const err = new Error(message);
     err.status = 409;
     return err;
 }
 
-// unexpected errors
 export const genericError = (message = "Internal Server Error") => {
     const err = new Error(message);
     err.status = 500;
     return err;
 }
 
-// not found errors
 export const notFoundError = (message = "Not Found") => {
     const err = new Error(message);
     err.status = 404;
@@ -54,7 +51,6 @@ const normalizeError = (error) => {
 
     if (error.status) return error;
 
-    // Mongoose validation error → convert to YOUR format
     if (error.name === 'ValidationError') {
         const errors = Object.values(error.errors || {}).map(err => ({
             [err.path || 'field']: [`${err.message}`]
@@ -63,7 +59,6 @@ const normalizeError = (error) => {
         return validationError(errors);
     }
 
-    // Duplicate key error
     if (error.code === 11000) {
         const field = Object.keys(error.keyValue || {})[0];
 
@@ -74,7 +69,6 @@ const normalizeError = (error) => {
         return err;
     }
 
-    // Cast error (invalid ObjectId)
     if (error.name === 'CastError') {
         const err = new Error(`Invalid ${error.path}`);
         err.status = 400;
@@ -82,7 +76,6 @@ const normalizeError = (error) => {
         return err;
     }
 
-    // fallback
     const err = new Error(error.message || 'Internal Server Error');
     err.status = 500;
 

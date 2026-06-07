@@ -11,20 +11,20 @@ export const newComment = async (req, res, next) => {
             return res.status(401).json({ success: false, msg: 'Not authenticated' });
         }
 
-        // 1. ensure occurrence exists
+        // ensure occurrence exists
         const occurrence = await Occurrence.findById(id);
         if (!occurrence) {
             return res.status(404).json({ success: false, msg: 'Occurrence not found' });
         }
 
-        // 2. create comment linked to occurrence + user
+        // create comment linked to occurrence + user
         const comment = await Comment.create({
             occurrence: id,
             user: userId,
             content
         });
 
-        // 3. attach comment to occurrence
+        // attach comment to occurrence
         occurrence.comments.push(comment._id);
         await occurrence.save();
 

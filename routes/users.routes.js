@@ -7,9 +7,7 @@ import { validatePagination } from '../middlewares/pagination.middlewares.js';
 
 const router = express.Router();
 
-//add protection on protected user routes
 router.get('/', verifyToken, verifyAdmin, validatePagination, userControllers.getAllUsers);
-// router.get('/', validatePagination, userControllers.getAllUsers);
 router.post('/', validateUser, userControllers.createUser);
 router.post('/login', userControllers.login);
 router.post('/refresh', userControllers.refreshToken);
